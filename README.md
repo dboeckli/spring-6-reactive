@@ -1,5 +1,13 @@
 # Spring 6 Reactive
 
+[![Maven Build](https://github.com/dboeckli/spring-6-reactive/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-reactive/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-reactive&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-reactive)
+
 ## Abstract
 
 `spring-6-reactive` is a reactive REST API for managing beers and customers, built to explore Spring Framework 6 and
@@ -98,7 +106,7 @@ The sandbox consists of the app (Spring Boot, port 8082) plus an auth-server (po
 Initial setup (one-time, allow sandbox kit sources):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start the sandbox (usually from PowerShell):
@@ -303,3 +311,7 @@ docker start reactive
 docker logs reactive
 ```
 
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
