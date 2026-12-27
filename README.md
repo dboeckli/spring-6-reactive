@@ -135,8 +135,26 @@ Then run the `Spring6ReactiveApplication` run configuration in IntelliJ (`.run/S
 
 The compose file brings up:
 
-- `auth-server` (port 9000) — required by the OAuth2 resource server
+- `auth-server` (port 9000, override via `AUTH_SERVER_HOST_PORT`) — required by the OAuth2 resource server
 - `busybox` sidecar — polls the auth-server readiness every 10s and prints the health status
+
+`compose.yaml` keeps the dev defaults (`AUTH_SERVER_HOST_PORT=9000`, issuer `http://localhost:9000`).
+The Helm deployment sets `SPRING_DOCKER_COMPOSE_ENABLED=false`.
+
+### Tests
+
+Docker is required for integration tests. Run all checks with:
+
+```shell
+./mvnw clean verify
+```
+
+- `*Test` (Surefire) are unit tests without containers (H2 in-memory).
+- `*IT` (Failsafe) use Testcontainers `ComposeContainer` on `compose.yaml`
+  (`Spring6ReactiveApplicationComposeIT`, `AuthServerHealthIndicatorIT`) via `ComposeTestSupport`
+  with an own compose project name and dynamic auth-server host port. No test or test profile uses
+  `spring.docker.compose.*`; the Maven `spring-boot:start`/`stop` execution keeps using it for
+  app boot and `springdoc-openapi` generation.
 
 ### Verify
 

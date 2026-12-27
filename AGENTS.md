@@ -32,8 +32,17 @@ is needed here. On a normal host (Windows/CI) this does not apply either.
 
 ## Test quirks
 
-- Tests use `@ActiveProfiles("test")` — in-memory H2 via R2DBC, no auth-server needed.
-- `@ActiveProfiles("it")` only for `AuthServerHealthIndicatorIT` (requires real auth-server on :9000).
+- `*Test` = Surefire unit tests without containers (in-memory H2 via R2DBC, no auth-server needed).
+- `*IT` = Failsafe integration tests. `Spring6ReactiveApplicationComposeIT` and
+  `AuthServerHealthIndicatorIT` start `compose.yaml` (auth-server + busybox) via Testcontainers
+  `ComposeContainer` using the shared `ComposeTestSupport` (own compose project name, dynamic
+  `AUTH_SERVER_HOST_PORT`, log/HTTP readiness wait, clean `compose down -v`). Docker is required
+  for `verify`.
+- `compose.yaml` keeps the dev defaults (`AUTH_SERVER_HOST_PORT=9000`, issuer
+  `http://localhost:9000`). The Maven `spring-boot:start`/`stop` execution keeps using
+  `compose.yaml` via `spring.docker.compose.*` (profile `local`) for app boot and
+  `springdoc-openapi` generation. No test or test profile uses `spring.docker.compose.*`.
+  Helm sets `SPRING_DOCKER_COMPOSE_ENABLED=false`.
 - Classes ending `*Test` run before `*IT` (`TestClassOrderer`).
 - Within a class: `@TestMethodOrder(MethodOrderer.OrderAnnotation.class)` + `@Order` — the suite relies on ordered execution and shared state (bootstrap data, `@DirtiesContext`).
 - Controller ITs authenticate via `mockJwt().authorities(new SimpleGrantedAuthority(READ_SCOPE))`.
@@ -42,7 +51,7 @@ is needed here. On a normal host (Windows/CI) this does not apply either.
 
 ## Architecture
 
-- **Stack**: Spring Boot 4.1.0, WebFlux, R2DBC (H2 in-mem), OAuth2 resource server, Java 25, virtual threads.
+- **Stack**: Spring Boot 4.2.1, WebFlux, R2DBC (H2 in-mem), OAuth2 resource server, Java 25, virtual threads.
 - **API**: `/api/v2/beer`, `/api/v2/customer` — reactive controllers returning `Mono<T>` / `Flux<T>`.
 - **Data**: `schema.sql` → `DatabaseConfig` (`ConnectionFactoryInitializer`). Bootstrap inserts 3 beers + 4 customers at startup.
 - **MapStruct**: `defaultComponentModel=spring` (pom.xml compiler arg). Mapper interfaces + Lombok.

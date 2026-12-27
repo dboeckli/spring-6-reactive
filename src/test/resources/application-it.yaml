@@ -84,13 +84,6 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:9000
-  docker:
-    compose:
-      enabled: true
-      stop:
-        command: down
-      skip:
-        in-tests: false
 
 logging:
   level:

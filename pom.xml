@@ -31,7 +31,7 @@
     <repository>
       <id>github</id>
       <name>GitHub dboeckli Apache Maven Packages</name>
-      <url>https://maven.pkg.github.com/${project.organization.name}/${project.artifactId}</url>
+      <url>https://maven.pkg.github.com/dboeckli/spring-6-reactive</url>
     </repository>
   </distributionManagement>
 
@@ -222,6 +222,18 @@
       <artifactId>spring-boot-starter-micrometer-metrics-test</artifactId>
       <scope>test</scope>
     </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-testcontainers</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.testcontainers</groupId>
+      <artifactId>testcontainers-junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <repositories>
@@ -239,7 +251,7 @@
             Configure maven settings of IntelliJ to use your personal settings.xml
             -->
       <id>github</id>
-      <url>https://maven.pkg.github.com/${project.organization.name}/${project.artifactId}</url>
+      <url>https://maven.pkg.github.com/dboeckli/spring-6-reactive</url>
     </repository>
   </repositories>
 
