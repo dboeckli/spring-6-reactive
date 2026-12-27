@@ -19,7 +19,7 @@
 ./mvnw validate
 ```
 
-Build order: `validate` (format) → `compile` → `test` (surefire, *Test) → `verify` (failsafe, *IT) → `install` (docker image + helm package). CI runs `mvn -B -e deploy`.
+Build order: `validate` (format) → `compile` → `test` (surefire, *Test) → `verify` (failsafe, *IT) → `install` (docker image + helm package). CI runs `./mvnw -B -e deploy`.
 
 After changing code, always verify: run the relevant Maven goal above and report its output (evidence, not just "done").
 
@@ -83,6 +83,6 @@ Renovate + Dependabot both run:
   Helm 3). The sandbox kit ships Helm 4 as `helm`, so `-Dhelm.executable=helm4` is no longer needed.
 
 - `maven-build.yml`: build → SonarCloud → deploy trigger.
-- `release.yml`: `mvn release:prepare release:perform` (main/master only, must be SNAPSHOT).
+- `release.yml`: `./mvnw release:prepare release:perform` (main/master only, must be SNAPSHOT).
 - CI profile `ci-cd` auto-activates via `env.GITHUB_ACTIONS=true`.
 
